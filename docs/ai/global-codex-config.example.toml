@@ -1,0 +1,23 @@
+# Example only.
+# Copy selected values to ~/.codex/config.toml if appropriate.
+# Do not commit secrets.
+
+# Choose a model available to your account.
+# Keep personal model preferences in global user config, not project config.
+# model = "your-preferred-model"
+model_reasoning_effort = "high"
+approval_policy = "on-request"
+
+# Optional fallback instruction filenames used only when AGENTS.md is missing.
+# Do not use generic docs here just to force them into first-turn context.
+# project_doc_fallback_filenames = ["TEAM_GUIDE.md"]
+project_doc_max_bytes = 65536
+
+# Global MCP servers can be configured here if you want them available across all projects.
+# Prefer project-scoped MCP servers when they need repository-specific paths.
+# Review and pin MCP package versions before using this in locked-down environments.
+
+# Example pinned MCP declaration. Replace with the reviewed package you need.
+# [mcp_servers.example]
+# command = "npx"
+# args = ["-y", "@vendor/package@x.y.z"]

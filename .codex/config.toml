@@ -1,0 +1,21 @@
+project_doc_max_bytes = 65536
+
+# Project config must stay portable and safe to commit.
+# Keep provider credentials, auth profiles, personal model preferences, and
+# machine-specific paths in the user's global Codex config instead.
+#
+# MCP packages are executed through npx because many MCP servers are Node-first.
+# Versions are pinned so committed local code execution does not silently drift.
+
+[mcp_servers.filesystem]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem@2026.1.14", "."]
+
+[mcp_servers.memory]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-memory@2026.1.26"]
+env = { MEMORY_FILE_PATH = ".codex/memory/project-memory.json" }
+
+[mcp_servers.sequential-thinking]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-sequential-thinking@2025.12.18"]
