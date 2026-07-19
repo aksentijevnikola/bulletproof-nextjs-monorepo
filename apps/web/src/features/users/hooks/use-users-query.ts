@@ -7,6 +7,6 @@ export const usersQueryKey = ["users"] as const;
 export function useUsersQuery() {
   return useQuery({
     queryKey: usersQueryKey,
-    queryFn: usersService.getUsers,
+    queryFn: ({ signal }) => usersService.getUsers(signal),
   });
 }

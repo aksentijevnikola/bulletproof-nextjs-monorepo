@@ -13,7 +13,7 @@ export async function parseApiResponse<TSchema extends z.ZodType>(
   if (!response.ok) {
     throw new ApiError({
       status: response.status,
-      message: getErrorMessage(payload) ?? response.statusText,
+      message: getHttpErrorMessage(response.status),
       details: payload,
     });
   }
@@ -61,19 +61,25 @@ async function readResponsePayload(response: Response) {
   }
 }
 
-function getErrorMessage(payload: unknown) {
-  if (typeof payload === "string" && payload.trim()) {
-    return payload;
+function getHttpErrorMessage(status: number) {
+  if (status >= httpStatus.internalServerError) {
+    return "The service is temporarily unavailable. Please try again.";
   }
 
-  if (
-    typeof payload === "object" &&
-    payload !== null &&
-    "message" in payload &&
-    typeof payload.message === "string"
-  ) {
-    return payload.message;
+  switch (status) {
+    case 400:
+      return "The request was invalid.";
+    case 401:
+      return "Sign in to continue.";
+    case 403:
+      return "You do not have permission to perform this action.";
+    case 404:
+      return "The requested resource was not found.";
+    case 409:
+      return "The request conflicts with the current resource state.";
+    case 429:
+      return "Too many requests. Please try again later.";
+    default:
+      return "The request could not be completed.";
   }
-
-  return undefined;
 }

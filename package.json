@@ -35,10 +35,10 @@
     "verify": "bun run env:check && bun run env:example:check && bun run architecture:check && bun run dependencies:check && bun run typecheck && bun run check && bun run test && bun run build"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.1",
-    "tsx": "4.22.3",
-    "turbo": "2.8.0",
-    "typescript": "6.0.3"
+    "@biomejs/biome": "2.5.4",
+    "tsx": "4.23.1",
+    "turbo": "2.10.5",
+    "typescript": "7.0.2"
   },
   "ignoreScripts": [
     "sharp",

@@ -10,9 +10,7 @@
     "includes": [
       "apps/**/*",
       "packages/**/*",
-      "docs/**/*.md",
-      ".codex/**/*.md",
-      ".agents/**/*.md",
+      ".ai/**/*.md",
       "*.ts",
       "*.tsx",
       "*.js",

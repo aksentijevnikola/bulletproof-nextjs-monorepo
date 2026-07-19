@@ -10,6 +10,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@repo/ui/components/dropdown-menu";
+import Link from "next/link";
+
+import { routes } from "@/shared/routes/routes";
 
 export function UserMenu() {
   return (
@@ -26,8 +29,9 @@ export function UserMenu() {
           <DropdownMenuLabel>Application Owner</DropdownMenuLabel>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Account settings</DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href={routes.settings}>Account settings</Link>
+            </DropdownMenuItem>
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
